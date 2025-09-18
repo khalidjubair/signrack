@@ -1,0 +1,3234 @@
+<style> 
+  *:focus-visible{
+    outline: none;
+    outline-offset: none;
+    box-shadow: none;
+  }
+  img{
+    height: auto;
+    width: auto;
+    max-width: 100%;
+  }
+  .selected-thumb img {
+    max-width: 600px;
+  }
+  .inner-accordion-content {
+    margin: 12px 0 12px 12px;
+  }
+  .selected-thumb.sticky {
+    position: sticky;
+    top: 60px;
+  }
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .row {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-right: -15px;
+    margin-left: -15px;
+  }
+    
+  .text-center {
+    text-align: center !important;
+  }
+  @media (min-width: 768px) {
+    .col-md-8 {
+        -webkit-box-flex: 0;
+        -ms-flex: 0 0 66.666667%;
+        flex: 0 0 66.666667%;
+        max-width: 66.666667%;
+    }
+    .col-md-4 {
+      -webkit-box-flex: 0;
+      -ms-flex: 0 0 33.333333%;
+      flex: 0 0 33.333333%;
+      max-width: 33.333333%;
+    }
+  }
+  .header-bottom .header-pc{
+    justify-content: space-between;
+  }
+  .header-bottom .header-pc .summery-step-open.btn.btn-x1.btn-to-draft-order{
+    margin: 0;
+  }
+  .led-generate-product-link,
+  .apply-for-finance-btn{
+    color: #1752bd !important;
+    font-size: 13px !important;
+    line-height: 1.3; 
+    text-decoration: underline;
+  }
+  .total-project-cost-calc.first-price {
+    position: relative;
+    gap: 12px;
+    margin-top: 0;
+    color: #555555;
+    font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+    line-height: 1.5 !important;
+    font-size: 14px;
+    word-wrap: break-word;
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+  .pricing-container ul{
+    list-style: none;
+    padding: 0;
+  }
+  .pricing-container label {
+    font-weight: 600;
+    font-size: 16px;
+    margin:0;
+  }
+  .selection-cost p label.customized-selection {
+    font-weight: 500;
+  }
+  .selection-cost p label.customized-savings {
+    font-weight: 500;
+    font-size: 12px;
+    font-style: italic;
+  }
+  .pricing-container span {
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .pricing-container label span {
+    font-weight: 200;
+    display: block;
+    margin-top: 4px;
+  }
+  .pricing-container li{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .product-add-to-cart-td{
+    display: block;
+    align-items: center;
+    color: #555 !important;
+    font-size: 13px !important;
+    line-height: 1.3 !important;
+    padding: 10px 30px !important;
+    border-radius: 8px !important;
+    margin-top: 12px;
+    border: 2px solid #555;
+  }
+  .custom-btn{
+    align-items: center;
+    color: #555 !important;
+    font-size: 13px !important;
+    line-height: 1.3 !important;
+    padding: 10px 30px !important;
+    border-radius: 8px !important;
+    margin-top: 12px;
+    border: 2px solid #555;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 600;
+  }
+  .custom-btn:hover{
+    text-decoration: none;
+    background: #000;
+    color: #fff !important;
+    border: 2px solid #000;
+  }
+  .section-wrap h2 {
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    display: inline-block !important;
+    margin-bottom: 12px !important;
+  }
+  .section-wrap p {
+    margin-top: 0;
+  }
+  .section-wrap h3 {
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .section-wrap-center{
+    text-align: center;
+  }
+  .calculator-item.disabled {
+    cursor: not-allowed;
+  }
+  
+  .disabled-item {
+    position: relative;
+  }
+  p.balance {
+    font-size: 12px;
+    line-height: 17px !important;
+  }
+  .disabled-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.6);
+    z-index: 1;
+    border-radius: 5px;
+  }
+  .spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 0.8s linear infinite;
+    margin-left: 10px;
+  }
+  .content-per-side-wrap{
+    display: none;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  h1{
+    margin-bottom: 8px !important;
+    color: #555555;
+  }
+  .header__menu-item span {
+    color: #555555;
+  }
+  td,
+  p,
+  li{
+    font-style: normal;
+    font-weight: 400;
+    color: #555555;
+    font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+    line-height: 1.5 !important;
+    font-size: 14px;
+  }
+  p{
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
+  .lsc-popup-outer {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    overflow: scroll;
+  }
+  .lsc-popup-inner {
+    background: #fff;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    max-width: 100%;
+    transform: translate(-50%, -50%);
+  }
+
+  .close-popup {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    cursor: pointer;
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .payment-option-div {
+      margin-left: 40px;
+  }
+  .payment-option-div .total-project-cost-payment-option label,
+  .payment-option-div .total-project-cost-payment-option{
+    font-size: 17px;
+    line-height: 22px;
+    font-weight: 700;
+    margin: 0;
+  }    
+  .payment-option-div .total-project-cost-payment-option{
+    margin-top: 12px;
+    margin-bottom: 4px;
+  }
+  .payment-option-div a.apply {
+      color: var(--232323, var(--Black, #3C81FF)) !important;
+      text-decoration: underline;
+      font-weight: 500;
+  }
+  .payment-option-div p {
+    margin-bottom: 4px;
+  }
+  .payment-option-div p.italic-tips {
+    font-style: italic;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .payment-option-div h6{
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .print-it{
+    display: none !important;
+  }
+  .print-header{
+    border-bottom: 1px solid rgb(0 0 0 / 20%);
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .customization-step-open {
+    position: relative;
+    top: 0;
+    background: white;
+    width: 100%;
+    background: #fff;
+    padding: 8px 20px;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+  }
+
+  .has_sticky .customization-step-open {
+    position: sticky;
+    z-index: 999;
+  }
+  .customization-step-open .btn-x1 {
+    margin: 0;
+    border-radius: 4px;
+  }
+  .logo-wrapper {
+      display: flex;
+      grid-column-gap: 8px;
+  }
+  .print-logo img {
+      height: 48px;
+      width: 48px;
+  }
+
+  .domain-name {
+      font-size: 25px;
+      line-height: 22px;
+      color: #1D1D1F;
+      font-weight: 500;
+      font-family: inter;
+      margin-bottom: 8px;
+  }
+
+  .contact-number {
+      font-size: 16px;
+      line-height: 20px;
+      color: #1D1D1F;
+      font-weight: 600;
+      font-family: inter;
+  }
+
+  .qr-code-content {
+      display: flex;
+      grid-column-gap: 16px;
+  }
+
+  .qr-code-info p {
+      font-size: 14px !important;
+      font-weight: 400;
+      line-height: 14px;
+      color: #6E6E73;
+      margin-bottom: 4px;
+  }
+
+  .qr-code-info p span {
+      color: #1D1D1F;
+  }
+
+
+  .download-view {
+      width: 1241px;
+      height: 1754px;
+      max-width: none;
+  }
+
+  .print-header-show {
+      display: flex;
+  }
+
+  .spec-list-row {
+      flex-direction: row;
+  }
+
+  .thumb-vertical-label {
+      left: -74px;
+      font-size: 18.321px;
+      width: 165px;
+  }
+
+  .thumb-horizontal-label {
+      bottom: 20px;
+      font-size: 18.321px;
+      width: 170px;
+  }
+
+  .best-buy-cart-show {
+      display: flex;
+  }
+
+  .qr-code-content-adjusted {
+      margin: 0;
+      display: flex;
+      grid-column-gap: 16px;
+      margin-left: 0;
+  }
+
+  .qr-code-info-adjusted {
+      order: 1;
+  }
+
+  .spec-list-item-adjusted {
+      padding: 0;
+      display: flex;
+      flex-direction: row;
+  }
+
+  .spec-list-label {
+      width: 150px;
+      margin-right: 0;
+  }
+  form#calculatorForm {
+      margin-top: 48px;
+      position: relative;
+  }
+  .spec-list-span {
+      font-weight: 500;
+  }
+
+  .download-title {
+      margin-bottom: 24px;
+      font-size: 20px;
+      line-height: 24px;
+  }
+  .bottom-wrap{
+    display: none;
+  }
+
+  .content-wrap {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-direction: column;
+  }
+  .content-wrap img {
+    height: auto;
+    max-height: fit-content;
+    width: 60px;
+    margin: 0 !important;
+  }
+  .element-content {
+    text-align: left;
+  }
+  .calculator-items .calculator-item h5{
+    position: relative;
+    display: flex;
+    gap: 12px;
+    margin-top: 0;
+    color: #555555;
+    font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+    line-height: 1.5 !important;
+    font-size: 14px;
+    margin-bottom: 0;
+    word-wrap: break-word;
+    font-weight: 500;
+  }
+  @media screen and (max-width: 767px){
+
+    .m-none{
+      display: none!important;
+    } 
+    .btn-wrap {
+      text-align: center;
+      margin: 0 20px 10px 20px;
+      display: flex !important;
+      align-items: center;
+      flex-direction: column;
+      width: 100%;
+    }
+    .btn-wrap a{
+      margin-bottom: 10px;
+    }
+    .bottom-wrap .btn-wrap {
+      margin: 0;
+    }
+    .bottom-wrap .btn-wrap a{
+      margin-bottom: 10px;
+    }
+    .customization-step-open a.print_quote_btn{
+
+    }
+    .has_sticky .customization-step-open {
+      position: relative;
+    }
+    .bottom-wrap .btn-wrap a.print_quote_btn{
+      margin-top: 0 !important;
+    }
+    .bottom-wrap {
+        display: flex;
+        flex-direction: column-reverse !important;
+        text-align: center;
+    }
+    .print-header{
+        display: block;
+    }
+
+    .section-wrap-center{
+      text-align: left;
+    }
+  }
+
+  .btn-underlined{
+    text-decoration: underline;
+    color: #1752bd;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 17px;
+  }
+  .accordion-title-alt .btn{
+      text-transform: capitalize;
+  } 
+  .accordion-title-alt[disabled="disabled"]:hover .btn,
+  .accordion-title-alt[disabled="disabled"] .btn:hover,
+  .accordion-title-alt[disabled="disabled"] .btn{
+      background-color: gray;
+      border-color: gray;
+  }
+  .calculator-item select{
+    width: 100%;
+  }
+  .project-total {
+    color: #666;
+  }
+  .resolution-upgrade-credit {
+    font-size: 15px;
+    line-height: 18px;
+    padding: 5px 10px;
+    background-color: #e81e25;
+    color: #fff;
+    font-weight: 900;
+    letter-spacing: -.17px;
+  }
+  .resolution-upgrade-credit label{
+    color: #fff;
+    margin: 0;
+    font-weight: 900;
+    letter-spacing: -.17px;
+  }
+  .project-total label{
+    margin: 0;
+    color: #666;
+  }
+  .project-total span{
+    color: #666;
+  }
+  .specifications-table ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .specifications-table ul li {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 0.5px solid rgba(var(--color-foreground), .08);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+  }
+  .specifications-table ul li.no-border {
+    border: none;
+  }
+  .specifications-table ul li label{
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+  }
+  .specifications-table ul li span{
+    
+  }
+  .left-cart h3{
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    font-size: 15px;
+    line-height: 19px;
+    font-weight: 900;
+    color: #1d252c;
+  }
+  .right-cart p{
+    margin: 0 !important;
+  }
+  .payment-start-at{
+    font-size: 11px;
+    line-height: 16px;
+    margin-bottom: 0;
+    white-space: nowrap;
+    font-weight: 400;
+  }
+  .payment-break-down{
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 30px;
+    margin-bottom: 0;
+  }
+  .payment-info{
+    font-size: 13px;
+    line-height: 16px;
+    margin-bottom: 0;
+    font-weight: 400;
+  }
+  .payment-greater-than-35k a {
+    color: #1752bd;
+    text-decoration: underline;
+  }
+
+  .double-sided-credit{
+    padding: 0 5px;
+    background-color: #e81e25;
+    color: #fff;
+    font-weight: 900;
+  }
+
+  .double-sided-credit label{
+    margin: 0 !important;
+    color: #fff;
+    font-weight: 900;
+  }
+  .best-buy-cart {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 16px;
+    margin-left: 40px;
+  }
+  p.middle-cart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+  }
+  p.middle-cart span{
+    position: relative;
+    font-size: 9px;
+  }
+  .middle-cart span::before,
+  .middle-cart span::after {
+      content: "";
+      position: absolute;
+      width: 1px;
+      height: 10px;
+      background-color: black;
+  }
+  #main_content{
+    margin-left: 40px;
+  }
+  .middle-cart span::before {
+    left: 50%;
+    top: -20%;
+  }
+
+  .middle-cart span::after {
+    left: 50%;
+    bottom: -20%;
+  }
+  .bonus-accordion-title {
+      cursor: pointer;
+      padding: 0;
+      position: relative;
+      color: var(--Apple-body-1, #3C81FF) !important;
+      font-size: 15px !important;
+      font-style: normal !important;
+      font-weight: 600;
+      line-height: 20px !important;
+      letter-spacing: -0.24px !important;
+      margin-bottom: 24px;
+      margin-top: 0;
+  }  
+  .bonus-accordion-title.expanded {
+      border-bottom: none;
+      margin-bottom: 0;
+          padding-bottom: 0;
+  }
+
+  .bonus-accordion-content {
+      display: none;
+      padding-top: 10px;
+      margin-bottom: 16px;
+      margin-left: 0;
+  }
+  .bonus-accordion-content ul{
+    margin-bottom: 0;
+  }
+  .countdown-wrap{ 
+    display: none;
+    margin-top: 5px;    
+    margin-bottom: 5px;
+    display: inline-block;
+    margin-left: 40px;
+  }
+  .countdown-wrap p{
+    margin-bottom: 5px;
+  }
+  .countdown-wrap .coutdown-flex{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .offer-ends-in{
+    color: #c02020;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .bonus-offers li{
+    display: flex;
+    gap: 8px;
+    padding: 5px 0;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    align-items: center;
+  }
+  .bonus-offers li img{
+    height: 20px;
+    width: 20px;
+  }
+  .countdown_timer ul {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .countdown_timer ul li {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: left;
+    align-items: center;
+    margin: 0 3px !important;
+    color: #1d1d1d;
+    padding: 5px !important;
+    width: 65px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+  }
+
+  .countdown_timer ul li label {
+    font-size: 12px !important;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0 !important;
+  }
+
+  .countdown_timer ul li span {
+    color: #1d1d1d;
+    font-size: 14px;
+    font-weight: 600 !important;
+    line-height: 18px;
+    margin: 0 !important;
+    border: none !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    min-height: auto !important;
+  }
+  .total-project-cost{
+    font-size: 30px;
+    line-height: 35px;
+    font-weight: 900;
+    margin-top : 4px;
+  }
+  .total-project-cost label{
+    margin: 0;
+    font-size: 30px;
+    line-height: 35px;
+    font-weight: 900;
+  }
+  .grid-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    max-width: 600px;
+    margin-bottom: 10px;
+    margin-top: 20px;
+  }
+  a.print_quote_btn {
+    text-align: center;
+    padding: 7px 20px;
+    max-width: 100%;
+    width: auto;
+    border-radius: 30px;
+    font-weight: 400;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid #c5cbd5;
+    text-transform: capitalize;
+    background: #1752bd;
+    color: #fff;
+    line-height: 1.3;
+    font-size: 16px;
+  }
+  a.btn.button-custom { 
+    width: 300px;
+    max-width: 100%;
+    padding: 7px 8px !important;
+    align-items: center;
+    border-radius: 30px !important;
+    border-style: solid;
+    border-width: 0;
+    display: inline-flex ;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    justify-content: center;
+    gap: 5px;
+    text-transform: capitalize;
+  }
+  .grid-container  a svg{
+
+  }
+  .container-small {
+    width: 1094px;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .calculator-items{
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(auto-fill, 130px);
+    margin-left: 54px;
+  }
+  .calculator-items .calculator-item img{
+    margin-bottom: 27px;
+    border-radius: 8px;
+  }
+  .header-bottom .header-pc{
+    justify-content: space-between;
+  }
+  .calculator-items.dimension-selection{
+    grid-template-columns: repeat(auto-fill, 130px);
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  select {
+    display: flex;
+    padding: 8px;
+    align-items: center;
+    gap: 10px;
+    border-radius: 4px;
+    border: 1.5px solid rgba(var(--color-foreground),.08);
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 5"><path fill="%23666" d="M2 0L0 2h4zm0 5L0 3h4z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 8px;
+    font-size: 14px;
+    color: #555555;
+  }
+  .calculator-items.dimension-selection .calculator-item{
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    position: relative;
+  }
+  .calculator-items .calculator-item{
+    position: relative;
+    padding: 10px 16px; 
+    border-radius: 4px;
+    background: var(--white, #FFF);
+    cursor: pointer;
+    border: .1rem solid rgba(var(--color-foreground),.08);
+  }
+  .calculator-items.dimension-selection .calculator-item{
+    text-align: left;
+  }
+  .calculator-items .calculator-item p{
+    font-weight: 400;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    color: #555555;
+    font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+    line-height: 1.5 !important;
+    font-size: 14px;
+  }
+  .c-blue{
+    color: var(--CTA-Blue, #1752BD) !important;
+  }
+  .extra-texts{
+    margin-left: 42px;
+    margin-bottom: 20px;
+  }
+  .calculator-items .calculator-item ul{
+    margin-left: 14px; 
+    margin-bottom: 0;
+    list-style: disc;
+    text-align: left;
+    margin-top: 10px;
+  }
+  .extra-texts ul{
+    margin-left: 14px;
+  }
+  .extra-texts ul.bonus-offers{
+    margin-left: 0;
+  }
+  .extra-texts ul li,
+  .calculator-items .calculator-item ul li{
+    list-style-type: disc;
+    list-style-position: outside;
+    color: var(--Apple-body-1, #1D1D1F);
+    
+    font-size: 16px !important;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.3; /* 155.556% */
+    letter-spacing: 0.18px;
+  }
+  .margin-top-70-d{
+    margin-top: 70px;
+  }
+  .margin-top-30-d{
+    margin-top: 30px;
+  }
+  input[type=radio] {
+    display: none;
+  }
+  .flex-grid{
+    display: flex;
+    gap: 6px;
+  }
+  .flex-grid .flex-grid-6{
+    width: 50%;
+  }
+  .flex-grid .flex-grid-6 select{
+    height: 38px !important;
+  }
+  .main-content select{
+    display: flex;
+    padding: 8px !important;
+    align-items: center;
+    gap: 10px;
+    border-radius: 4px;
+    border: 1.5px solid var(--CTA-Blue, #1752BD);
+    background: var(--Cerulean-Blue-50, #EEF8FF);
+  }
+  
+  .accordion-title-style{
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    color: var(--Apple-body-1, #3C81FF) !important;
+    font-size: 15px !important;
+    font-style: normal !important;
+    line-height: 20px !important;
+    letter-spacing: -0.24px !important;
+    margin-bottom: 5px;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .accordion-title {
+    color: var(--CTA-Blue, #1752BD) !important;
+    
+    font-size: 13px !important;
+    font-style: normal !important;
+    line-height: 17px !important;
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    margin-bottom: 36px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .accordion-title svg path{
+    stroke: var(--CTA-Blue, #1752BD)!important;
+  }
+  .bonus-accordion-title{
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  span.info-icon {
+    color: #3C81FF;
+    border: 1px solid #3C81FF;
+    border-radius: 100%;
+    height: 16px;
+    width: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-style: italic;
+    font-weight: 500;
+    flex: none;
+  }
+  span.plus-icon {
+    color: #3C81FF;
+    border: 1px solid #3C81FF;
+    border-radius: 100%;
+    height: 16px;
+    width: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    flex: none;
+  }
+  /* .accordion-title::before {
+      content: "+";
+      font-size: 32px;
+      position: absolute;
+      font-weight: 200;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      transition: transform 0.2s, color 0.2s;
+      color: #3C81FF;
+  }
+  .accordion-title.expanded::before {
+    content: "-";
+    font-size: 32px;
+    position: absolute;
+    font-weight: 200;
+    right: 0;
+    top: 50%;
+    color: #3C81FF;
+  } */
+  .accordion-title.expanded {
+    border-bottom: none;     
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .accordion-content ul{
+    margin-bottom: 0;
+  }
+  .accordion-content p,
+  .accordion-content li,
+  .accordion-content{
+    font-size: 13px;
+    line-height: 19px;
+  }
+  video, iframe {
+    width: 800px;
+    height: auto;
+    margin-bottom: 16px;
+    margin-top: 16px;
+    max-width: 100%;
+    border-radius: 12px;
+    background: var(--ffffff, #FFF);
+    box-shadow: -24px 24px 64px 0px rgba(29, 29, 31, 0.20);
+    aspect-ratio: 16 / 9;
+  }
+  .inner-accordion img{
+    margin-bottom: 16px;
+    margin-top: 16px;
+  }
+  #quote-container ul li {
+    font-size: 14px !important;
+    line-height: 23px !important;
+  }
+  .btn.button-custom {
+    color: #fff !important;
+    font-weight: 600;
+    margin: 0;
+  }
+  .calculator-item {
+    border-radius: 12px;
+  }
+
+  .margin-left-40-d{
+    margin-left: 56px;
+  }
+  .main-content {
+    margin-top: 66px;
+  }
+
+  .mb-10 {
+    margin-bottom: 10px;
+  }
+
+  .separator {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(var(--color-foreground),.08);
+    margin: 30px auto;
+    display: block !important;
+  }
+
+  .actual-width-ft,
+  .actual-height-ft {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .actual-height-ft h6,
+  .actual-width-ft h6 {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .actual-width-ft .actual-width-ft-val,
+  .actual-height-ft .actual-height-ft-val {
+    margin: 0;
+  }
+
+  .actual-width-ft .actual-width-ft-val label,
+  .actual-height-ft .actual-height-ft-val label {
+    margin: 0;
+  }
+
+  .with_custom_backlit_sign_wrap {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .section-heading{
+    margin-bottom: 16px;
+  }
+  h2,h3,h4,h5,h6,
+  .section-heading h3 {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    margin-top: 0;
+    color: #555555; 
+    font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+    line-height: 1.5 !important;
+    font-size: 14px;
+    margin-bottom: 1em;
+    word-wrap: break-word;
+    font-weight: 500;
+  }
+
+  #quote-container p {
+    margin-bottom: 16px;
+  }
+  #quote-container .contact-info p{
+    margin-bottom: 0 !important;
+  }
+
+  #quote-container .table-wrap tr td{
+    width: 50%;
+  }
+  .two-col-table tr td{
+    font-size: 14px;
+    width: 50%;
+  }
+  .main-title{
+    color: #1752bd !important;
+    font-weight: 800 !important;
+  }
+
+  .section-heading p {
+    margin-top: 10px;
+    color: var(--Apple-body-1, #1D1D1F);
+    font-weight: 400;
+    font-size: 16px !important;
+    line-height: 1.33;
+    margin-left: 40px;
+  }
+  .btn.btn-x1{
+    background: #ffd900;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: #111;
+    font-size: 13px;
+    line-height: 1.3;
+    text-transform: none;
+    padding: 7px 30px;
+    border-radius: 30px;
+    border: 1.5px solid #ffd900;
+  }
+  .with_custom_backlit_sign_wrap input {
+    display: inline;
+  }
+
+  .header-wrap{
+    margin-bottom: 24px !important;
+    border-bottom: 0;
+    padding-bottom: 4px;
+    text-align: center;
+  }
+  .mb-24{
+    margin-bottom: 24px;
+  }
+  .mb-40{
+    margin-bottom: 40px;
+  }
+  p{
+    font-style: normal;
+    font-weight: 400;
+    margin-bottom: 8px;
+    color: #555555;
+    font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+    line-height: 1.5 !important;
+    font-size: 14px;
+  }
+   .header-wrap p{
+    font-style: normal;
+    font-weight: 400;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    color: #555555;
+    font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+    line-height: 1.5 !important;
+    font-size: 14px;
+   }
+  .qr-code-content h6{
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  h3.product-title{
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+  }
+  input[type=checkbox],
+  input[type=radio] {
+    box-sizing: border-box;
+    padding: 0;
+    height: 20px;
+    width: 20px;
+    accent-color: #1D1D1F !important;
+  }
+
+  .summery-info .thumb.mobile-view {
+    display: none;
+  }
+  .summery-info svg{
+    height: 28px;
+    width: 28px;
+  }
+  
+  .accordion-content ul:not(.unstyled) {
+      margin-left: 16px;
+      padding-left: 12px;
+  }
+  .accordion-content ul:not(.unstyled) li{
+    list-style-type: disc;
+    list-style-position: outside;
+  }
+  .list-checkmark{
+
+  }
+  .button-custom {
+    background-color: #1752bd;
+    color: #fff;
+    border-color: #1752bd;
+    font-size: 16px !important;
+    font-weight: 500;
+    margin: 20px 0;
+    max-width: 100%;
+    padding: 20px 30px;
+    border-radius: 8px !important;
+    line-height: normal;
+    text-overflow: ellipsis;
+    display: inline-block;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    width: 100%;
+  }
+
+  .summery-info .content a {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    cursor: pointer;
+    color: var(--CTA-Blue, #1752BD) !important;
+    font-size: 13px !important;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 18px;
+    text-decoration-line: underline;
+  }
+
+  .summery-info {
+    max-width: 100%;
+    margin-top: 12px;
+    margin-left: 40px;
+  }
+  .summery-info .content{
+
+
+  }
+  .summery-info .flex {
+    display: flex;
+    align-items: center;
+    margin-top: 4px;
+    font-size: 13px;
+    gap: 12px;
+  }
+
+  .technical-specs-area.section-2 {
+    margin-top: 0 !important;
+
+    .flex {
+      align-items: flex-start;
+    }
+  }
+
+  .summery-info .flex.margin-0 {
+    margin-top: 0;
+  }
+
+  .summery-info .thumb {
+    width: 20px;
+    display: flex;
+  }
+
+  .summery-info .thumb svg{
+    width: 15px;
+    height: 15px;
+  }
+  .summery-info .content h6 {
+    margin: 0 !important;
+    color: var(--232323, var(--Black, #232323));
+    
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+  }
+
+  .summery-info p {
+    padding-bottom: 0 !important;
+    margin-bottom: 0;
+    border-bottom: 0 !important;
+    color: var(--Black-600, #5D5D5D);
+    
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 19px;
+  }
+
+  .selected-thumb {
+    position: relative;
+    background: #fff;
+    display: inline-block;
+  }
+  .margin-left-75-d{
+    margin-left: 40px;
+  }
+  .margin-left-83-d{
+    margin-left: 42px;
+  }
+  .downloadable-container .selected-thumb {
+    width: 1000px;
+    max-width: 100%;
+  }
+  .downloadable-container .selected-thumb img{
+    max-width: 100%;
+  }
+  .selected-thumb .vertical-label {
+    position: absolute;
+    top: 50%;
+    left: -77px;
+    transform: translateY(-50%) rotate(270deg);
+    width: 150px;
+    text-align: center;
+    background: #fff;
+    color: var(--Black-950, #000);
+    
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.18px;
+  }
+  .selected-thumb .horizontal-label {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 13px;
+    bottom: -10px;
+    width: 180px;
+    text-align: center;
+    background: #fff;
+    color: var(--Black-950, #000);
+    
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.18px;
+  }
+  .des_wrapper.resolution_des_wrapper {
+    margin-top: 16px;
+  }
+  
+  .accordion-title svg{
+    width: 16px;
+    height: 16px;
+  }
+  .accordion-title{
+    cursor: pointer;
+    position: relative;
+    &:last-child{
+      border-bottom: 1px solid #DFE1E5;
+    }
+
+    &::after {
+      color: var(--CTA-Blue, #1752BD) !important;
+      content: "+";
+      font-size: 32px;
+      position: relative;
+      font-weight: 200;
+      transform: translateY(-7%);
+      transition: transform 0.2s, color 0.2s;
+      color: #3C81FF;
+    }
+
+    &.expanded{
+      &::after {
+        content: "-";
+        font-size: 32px;
+        position: relative;
+        font-weight: 200;
+        color: #3C81FF;
+      }
+    }
+    svg {
+      flex: none;
+    }
+  }
+
+  .header-top{
+    display: none;
+  }
+  .item-checked {
+    border-radius: 4px;
+    border: 1px solid #6b6868;
+    background: #f4f4f4 !important;
+    box-shadow: 0px 1px 2px 0px rgba(10, 13, 18, 0.05);
+  }
+  .checkbox-element img {
+    max-height: 240px;
+    max-width: 148px;
+    width: 100%;
+  }
+  .none-important{
+    display: none !important;
+  }
+  .inline-flex-important{
+    display: inline-flex !important;
+  }
+
+  .hidden_field{
+    height: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+  .g-recaptcha{
+    overflow: hidden;
+    margin-top: 6px;
+    transform: scale(0.89);
+    transform-origin: left top;
+    width: 320px;
+    height: 78px;
+  }
+  .error{
+   color: red; 
+  }
+  .form-item-group input.error {
+    border: 1px solid red !important;
+  }
+
+  .get-a-quote-wrapper {
+    width: 350px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding-bottom: 0;
+  }
+
+  .content-grid-item {
+    padding: 10px 40px;
+    margin: 0;
+  }
+
+  .content-grid-item.left-grid {
+    margin-top: 0px;
+  }
+
+  .form-wrap hr {
+    margin: 40px 0;
+  }
+  .d-flex-m{
+    display: none !important;
+  }
+  .step-box h3 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #737373;
+    
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
+  }
+
+  .step-box span {
+    color: #000 !important;
+    font-size: 12px !important;
+    font-style: normal !important;
+    font-weight: 500 !important;
+    line-height: 16px !important;
+    display: inline-flex;
+    margin-bottom: 0;
+  }
+
+  .form-wrap h3 {
+    color: var(--Black-500, #6D6D6D);
+    
+    font-size: 21px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.21px;
+    margin-bottom: 20px;
+  }
+
+  .form-item-group {
+    margin-top: 6px;
+    position: relative;
+  }
+
+  .footer-bottom .footer-logo {
+    display: none;
+  }
+
+  .form-item-group label {
+    margin: 0;
+    position: absolute;
+    left: 10px !important;
+    bottom: 12px;
+    color: #606060;
+    
+    font-size: 12px !important;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal !important;
+    transform-origin: left;
+    transition: transform ease-out .1s;
+  }
+
+  .form-item-group.textarea-group label {
+    bottom: 48px;
+  }
+
+  .form-item-group input {
+    height: auto !important;
+  }
+
+  .form-item-group textarea,
+  .form-item-group input,
+  .form-item-group select {
+    display: flex !important;
+    padding: 11px 0px 10px 8px !important;
+    
+    font-size: 12px !important;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal !important;
+    height: 42px;
+    margin-bottom: 0;
+    width: 100%;
+    max-width: 100% !important;
+    border-radius: 3px !important;
+    border: 1px solid #D3D3D3 !important;
+    background-color: light-dark(rgb(232, 240, 254), rgba(70, 90, 126, 0.4)) !important;
+  }
+
+  .form-item-group textarea {
+    min-height: 70px;
+    padding: 6px 0px 12px 8px !important;
+  }
+
+  .form-item-group.active label {
+    bottom: 24px;
+    font-size: 10px !important;
+  }
+
+  .form-item-group.textarea-group.active label {
+    bottom: 54px;
+  }
+
+  .form-item-group.active input {
+    padding-top: 15px !important;
+    padding-bottom: 6px !important;
+  }
+
+  .form-item-group.textarea-group.active textarea {
+    padding-top: 14px !important;
+  }
+
+  .form-item-group.active {}
+
+  .form-wrap span {
+    color: var(--Black-400, #888);
+    
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 14px;
+    letter-spacing: 0.13px;
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+  #formsubmit,
+  .form-wrap button {
+    border-radius: 7px;
+    background: #ffd900;
+    display: flex;
+    padding: 7px 16px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: #111;
+    
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    border: none;
+    cursor: pointer;
+    margin-top: 16px;
+    width: 100%;
+  }
+  .form-wrap button:hover{
+    background: #ffd900c4;
+  }
+  .signin-wrap {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  .form-wrap button svg path{
+    stroke: #111;
+  }
+  .form-wrap {
+    margin-top: 12px;
+  }
+
+  .signin-wrap label {
+    margin: 0 !important;
+    color: #3C81FF;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px !important;
+  }
+
+  .signin-wrap p {
+    margin-bottom: 0;
+    color: #000;
+    text-align: center;
+    
+    font-size: 14px !important;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 18px;
+  }
+
+  .zsiq_theme1.zsiq_floatmain {
+    display: none !important;
+  }
+
+  .human-wrap input[type="checkbox"] {
+    height: 20px !important;
+    width: 20px !important;
+    border: 1px solid #007bff2e;
+    font-size: 14px;
+    color: #212529 !important;
+    padding: 12px;
+    display: block;
+    font-weight: 400;
+    line-height: 1.5;
+    background-color: #ffffff2b;
+    background-clip: padding-box;
+    border-radius: .25rem;
+    margin-bottom: 0;
+  }
+
+  .human-wrap label::after,
+  .human-wrap label::before {
+    display: none;
+  }
+
+  .human-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: 3px;
+  }
+
+  .human-wrap input[type="checkbox"]+label {
+    padding-left: 0 !important;
+    margin: 0;
+    color: #606060;
+    
+    font-size: 12px !important;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal !important;
+  }
+
+    .d-none{
+        display: none;
+    }
+  .content-header {}
+
+  .content-header .header-icon {
+    border-radius: 12px;
+    border: 2px solid #FFF;
+    background: linear-gradient(180deg, #FFF 0%, #F3F3F3 100%);
+    box-shadow: 0px 3px 7px -2px #B3B3B3;
+    flex: none;
+    padding: 12px;
+  }
+
+  .content-header .header-icon img {
+    height: auto;
+    width: auto;
+  }
+
+  .content-header .conetnt-header-text {
+    text-align: center;
+    margin-top: 6px;
+  }
+
+  .content-header .conetnt-header-text h2 {
+    color: var(--Black-950, #000);
+    
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: -0.64px;
+    margin-bottom: 7px;
+  }
+
+  .content-header .conetnt-header-text p {
+    margin: 12px 0 !important;
+    color: #606060;
+    text-align: center;
+    
+    font-size: 18px !important;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 18px !important;
+    /* 128.571% */
+  }
+    .page-break {
+        page-break-before: always; /* For older browsers */
+        break-before: always; /* For modern browsers */
+    }
+    .page-break-before {
+        page-break-before: always;
+    }
+     .table-wrap {
+        overflow: hidden;
+    }
+     .table-wrap table{
+        border: none !important;
+        box-shadow: none;
+    }
+     .table-wrap tr td{
+        min-width: 170px;
+        padding: 14px;
+    }
+     .table-wrap table tr th{
+        border: none;
+        min-width: 170px;
+        text-align: left;
+    }
+    .table-wrap table tr{
+      display: table-row;
+      align-items: center;
+      color: var(--Black-600, #5D5D5D);
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+      letter-spacing: 0.14px;
+    }
+    .table-wrap table thead tr{
+      border-bottom: 1px solid rgba(18, 18, 18, 0.15);
+    }
+    .table-wrap tr:nth-child(odd) {
+      background: #FFF;
+    }
+    .footer__content-bottom {
+      border-top: 0;
+      opacity: 1 !important;
+    }
+     .table-wrap tr:nth-child(even) {
+        border-top: 1px solid var(--Black-100, #E7E7E7);
+        border-bottom: 1px solid var(--Black-100, #E7E7E7);
+        background: var(--Black-50, #F6F6F6);
+    }
+     .table-wrap tr td{
+        padding: 6px 20px;
+        border: 0 !important;
+    }
+     .table-wrap tr th{
+        color: var(--Black-950, #000);
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: normal;
+        letter-spacing: 0.96px;
+        padding: 6px 20px;
+    }
+
+  p.accordion-title.first-accordion-title {
+    gap: 10px;
+  }
+  .benefits-list li{
+    display: flex;
+    gap: 8px;
+    align-items: self-start;
+  }
+  @media(max-width: 992px) {
+
+    .d-none{
+        display: flex !important;
+    }
+    .hide-in-mobile {
+      display: none;
+    }
+  }
+  .mobile-home-btn {
+    display: none;
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1000;
+    background: #fff;
+    border-radius: 50%;
+    padding: 3px;
+    transition: background 0.2s;
+  }
+  .mobile-home-btn:hover {
+    background: #f0f0f0;
+  }
+  
+
+  .selected-thumb.sticky.fixed-on-mobile {
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    max-width: 100vw;
+    text-align: center;
+    box-shadow: 10px 19px 11px rgb(255 255 255);
+    width: 100vw;
+    aspect-ratio: 6 / 4;
+    height: 45vh;
+    max-height: 40vh;
+    overflow: hidden;
+    margin: 0 auto;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    padding-bottom: 5px;
+    transform: translateX(-6px);
+  }
+  .selected-thumb {
+    label{
+      margin: 0;
+      font-size: 13px;
+    }
+  }
+  .calculator-item h6{
+    position: relative;
+    display: flex;
+    gap: 12px;
+    margin-top: 0;
+    color: #555555;
+    font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+    line-height: 1.5 !important;
+    font-size: 14px;
+    margin-bottom: 1em;
+    word-wrap: break-word;
+    font-weight: 500;
+  }
+  @media(max-width: 1100px) {
+    section.specifications-section,
+    .calculator-items{
+      margin-left: 0 !important;
+    }
+    .calculator-items .calculator-item{
+      padding: 8px;
+    }
+    .calculator-items.dimension-selection,
+    .calculator-items {
+      gap: 4px;
+      grid-template-columns: repeat(auto-fill, 115px);
+    }
+    .selected-thumb img{
+      max-width: 100%;
+    }
+  }
+  @media(max-width: 768px) {
+    .selected-thumb.sticky.fixed-on-mobile{
+      display: block;
+    }
+    .mobile-home-btn {
+      align-items: center;
+      justify-content: center;
+      position: fixed;
+      top: 5px;
+      left: 5px;
+      z-index: 1100;
+    }
+    .for-desktop{
+      display: none;
+    }
+    #pageheader-mobile-search{
+      display: none !important;
+    }
+    div#sticky-wrapper {
+      height: 0 !important;
+    }
+    .selected-thumb.sticky img {
+      width: 93vw;
+    }
+    .selected-thumb.sticky.fixed-on-mobile img {
+      width: 93vw;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 11%;
+      min-height: 100%;
+      max-width: none;
+      max-height: none;
+      display: block;
+      border-bottom: 1px solid #cdcbcb;
+    }
+    
+    .payment-option-div.hide-behind-popup,
+    section.next-steps-section,
+    section.benefits-section.margin-bottom-pdf,
+    section.promotional-offer {
+      margin-left: 0;
+    }
+    section.pricing-section,
+    section.specifications-section {
+      margin-left: 0;
+    }
+    p.accordion-title.first-accordion-title {
+      gap: 24px;
+    }
+    .accordion-content.first-accordion-content {
+      margin-left: 0;
+    }
+    
+    video, iframe{
+      height: auto;
+    }
+    a, label, p, h5 {
+      font-size: 14px !important;
+      line-height: 20px !important;
+    }
+    .best-buy-cart{
+      display: block;
+    }
+    .middle-cart span::before, .middle-cart span::after{
+      height: 1px;
+      width: 10px;
+    }
+    .middle-cart span::before {
+      left: -15px;
+      top: 50%;
+    }
+    .product-add-to-cart-td,
+    .apply-for-finance-btn{
+      padding: 7px !important;
+    }
+    .middle-cart span::after {
+      right: -15px;
+      top: 50%;
+      left: auto;
+    }
+    .grid-container{
+      display: block;
+    }
+    .grid-container a{
+      margin-bottom: 10px !important;
+      width: 100% !important;
+    }
+    .accordion-title{
+      gap: 20px;
+    }
+    .hide-in-mobile {
+      display: none;
+    }
+
+    .d-flex-m{
+      display: flex !important;
+    }
+    .countdown-wrap .coutdown-flex{
+      display: block;
+    }
+    .summery-info .thumb.mobile-view,
+    .flex.mobile-view {
+      display: flex;
+    }
+
+    .summery-info {
+      display: block;
+      margin-left: 0;
+    }
+
+    .summery-info .flex {
+      margin-bottom: 4px;
+    }
+
+    .summery-info .flex.text-right {
+      text-align: left !important;
+    }
+
+    .header-wrap{
+     text-align: left; 
+    }
+    .summery-info .content a,
+    .accordion-title {
+      padding-right: 20px;
+    }
+    .row .col-md-6,
+    .row .col-md-5 {
+      margin-bottom: 10px;
+    }
+    .summery-info .content{
+      display: block;
+    }
+    .section-heading p{
+      margin-left: 0;
+    }
+    .main-content{
+      margin-top: 24px;
+    } 
+    .des_wrapper.resolution_des_wrapper {
+      margin-top: 0;
+    }
+    h4{
+      font-size: 16px;
+    }
+    .product-template ul.bullet-list{
+      margin-left: 0 !important;
+    }
+    .setup-box span {
+      height: 32px;
+      width: 32px;
+    }
+    .margin-left-83-d{
+      margin-left: 46px;
+    }
+    .margin-top-70-d {
+        margin-top: 30px;
+    }
+    .customization-step-open{
+        padding: 8px 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .customization-step-open .btn-x1 {
+        margin: 0;
+        padding: 7px;
+        font-size: 12px !important;
+        width: 100%;
+    }
+    .print_quote_btn svg {
+      margin-left: 4px;
+      margin-bottom: 0;
+      height: 16px;
+      width: 16px;
+    } 
+    form#calculatorForm {
+      margin-top: 40px;
+    }
+    .customization-step-open a.print_quote_btn{
+      margin-top:  10px;
+      padding: 7px;
+      gap: 0;
+      font-size: 12px !important;
+      width: 100%;
+    }
+    .print-header{
+        display: block;
+    }
+    .logo-wrapper {
+        margin: 20px 0;
+    }
+    .selected-thumb .horizontal-label {
+        bottom: -4px;
+    }
+    .table-wrap{
+        overflow-x: auto; /* Enable horizontal scrolling */
+      -webkit-overflow-scrolling: touch; /* Smooth scrolling on mobile */
+    }
+    li {
+      font-size: 14px;
+      line-height: 1.33;
+    }
+    .content-grid-item.left-grid {
+      margin-top: 12px;
+    }
+    .get-a-quote-wrapper {
+      padding-bottom: 50px;
+    }
+    .best-buy-cart{
+        display: block;
+    }
+    .qr-code-content{
+        margin-top: 0;
+        text-align: left;
+        display: inline-flex;
+        grid-column-gap: 10px;
+        margin-left: 55px;
+    }
+    .qr-code-info{
+        order: 2;
+    }
+    .qr-code-info p{
+        font-size: 14px !important;
+        margin-bottom: 0;
+    }
+    .qr-code-img {
+        max-width: 80px;
+    }
+    .print_quote_btn{
+        display: inherit;
+        margin: 50px 0 0;
+    }
+    .print_quote_btn svg {
+        margin-left: 10px;
+        margin-bottom: -4px;
+    }
+    .qr-code-img{
+        width: 150px;
+        max-width: 150px;
+    }
+    .calculator-items{
+      gap: 16px;
+      margin-left: 0;
+    }
+    .extra-texts{
+      margin-left: 0;
+    }
+    .bonus-offers li {
+      font-size: 14px !important;
+      line-height: normal !important;
+    }
+    .table-wrap tr td{
+      padding: 6px;
+    }
+
+    .calculator-items{
+      margin-left: 0;
+    }
+    section.specifications-section {
+      margin-left: 0;
+    }
+    .selected-thumb.sticky {
+      position: relative;
+      top: 0px;
+      margin-bottom: 24px;
+    }
+  }
+  @media(max-width: 580px) {
+
+    .calculator-items.dimension-selection,
+    .calculator-items{
+      gap: 16px;
+    }
+    .calculator-items.dimension-selection .calculator-item{
+      padding: 0 !important;
+    }
+    .calculator-items.dimension-selection {
+      padding: 0;
+    }
+    .main-content select{
+      font-size: 14px;
+      padding: 10px !important;
+      height: 40px;
+    }
+    
+  }
+
+  @media(max-width: 480px) {
+    .calculator-items.dimension-selection,
+    .calculator-items {
+      gap: 12px;
+    }
+    .calculator-items .calculator-item ul {
+      margin-left: 12px;
+      margin-bottom: 0;
+      list-style: disc;
+    }
+    .calculator-items .calculator-item ul li {
+      font-size: 12px !important;
+      line-height: 18px !important;
+    }
+  }
+  @media(max-width: 400px) {
+    h6{
+      font-size: 14px !important;
+    }
+    .summery-info .content a,
+    .accordion-title {
+      padding-right: 20px;
+    }
+    .calculator-items.dimension-selection{
+      gap: 8px;
+      grid-template-columns: repeat(auto-fill, 165px);
+    }
+    .calculator-items {
+      gap: 8px;
+      grid-template-columns: repeat(auto-fill, 165px);
+    }
+    .calculator-items .calculator-item ul {
+      margin-left: 12px;
+      margin-bottom: 0;
+      list-style: disc;
+    }
+    .calculator-items .calculator-item ul li {
+      font-size: 12px !important;
+      line-height: 18px !important;
+    }
+  }
+  .ml-45{
+    margin-left: 45px!important;
+  }
+  #pricing-container-placeholder a{
+    text-decoration: underline;
+    position: relative;
+    display: flex;
+    gap: 12px;
+    margin-top: 0;
+    color: #555555;
+    font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+    line-height: 1.5 !important;
+    font-size: 14px;
+    word-wrap: break-word;
+    font-weight: 500;
+  }
+  table:not([class]){
+    box-shadow: none;
+  }
+  .table-wrap tr th:first-child,
+  .table-wrap tr td:first-child {
+    padding-right: 0;
+    width: auto !important;
+  }
+  section.specifications-section {
+    margin-left: 54px;
+  }
+  .pricing-container li p{
+    margin: 0;
+  }
+  .pricing-container li span{
+    font-weight: 500;
+  }
+  .selection-cost{
+    align-items: flex-start !important;
+  }
+  .delivery-fee{
+
+  }
+  .purchase-price label{
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 28px;
+  }
+  .due-today{
+    align-items: flex-start;
+  }
+  
+  .due-today div label{
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .due-today-cost-calc{
+    font-weight: 600 !important;
+    font-size: 20px!important;
+  } 
+  .delivery-date {
+    text-align: center;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(var(--color-foreground), .08);
+    padding-bottom: 12px;
+  }
+
+  .delivery-date h2 {
+    justify-content: center;
+    margin: 0 !important;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .dimension-label{
+    display: none;
+    font-size: 10px;
+    color: rgb(102, 102, 102);
+    margin-bottom: 4px;
+    font-weight: 500;
+    position: absolute;
+    left: 4px;
+  }
+  .selection-cost p{
+    display: flex;
+    flex-direction: column;
+  }
+  span.compareat-price {
+    text-decoration: line-through;
+    font-style: italic;
+    font-size: 14px;
+    color: #777;
+    line-height: 14px;
+  }
+
+</style>
+<div class="restricted-to-login">
+  <div class="container">
+    <form id="calculatorForm" action="" method="post" enctype="multipart/form-data">
+      
+      <input type="hidden" name="properties[Custom Price]" id="custom_price" value="200">
+        
+      <div class="customization-step" style="display: block;">
+        <a href="/" class="mobile-home-btn" aria-label="Back to homepage">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="margin-right:6px;">
+            <path d="M15 19l-7-7 7-7" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>Back</span>
+        </a> 
+        <div class="header-wrap">
+          <h1>Build Your Own LED Sign — Exclusive Referral Access</h1>
+          <p>Premium LED signs at referral-only pricing. No salespeople, no commissions — just great value and direct access.</p>
+          <a href="#dimension_sec_id_sec" class="custom-btn">Start Building Your Sign</a>
+        </div>
+        <div class="separator"></div>
+        <div class="section-wrap">
+          <h2>Why Choose SignRack?</h2>
+          <ul>
+            <li><b>Premium Quality — </b>Bright, durable LED signs built to last.</li>
+            <li><b>5-Year Warranty — </b>With prorated coverage to keep your investment protected.</li>
+            <li><b>Direct Access Pricing — </b>Skip commissions and sales markups.</li>
+            <li><b>DIY Friendly — </b>Designed for installers, electricians, and organizations who want savings without sacrificing performance.</li>
+          </ul>
+        </div>
+        <div class="separator"></div>
+        <div class="section-wrap">
+          <h2>How It Works (Short Summary)</h2>
+          <ul>
+            <li>
+              <h3>Step 1 — Build Your Sign</h3>
+              <p>Use our DIY configurator to select your size, pitch, and options.</p>
+            </li>
+            <li>
+              <h3>Step 2 — Place Your Order</h3>
+              <p>Secure your order with just $250 down.</p>
+            </li>
+            <li>
+              <h3>Step 3 — Track Your Build</h3>
+              <p>We assemble and test your sign, then give you a live link to track production.</p>
+            </li>
+            <li>
+              <h3>Step 4 — Delivery & Support</h3>
+              <p>Your sign ships ready to install, with full documentation and customer support when you need it.</p>
+            </li>
+          </ul>
+        </div>
+        <div class="separator"></div>
+        <div class="section-wrap section-wrap-center mb-24">
+          <h2>Exclusive Referral Offer</h2>
+          <p>This referral-only page gives you access to special deals you won’t find anywhere else. When the timer runs out, the offer is gone — no extensions, no second chances.</p>
+        </div>
+        <div class="section-wrap">
+          <h2>What You Get:</h2>
+          <ul>
+            <li>
+              <p><b>Up to 39.7% Off</b> the list price on LEDSignCity.com</p>
+            </li>
+            <li>
+              <p><b>90 Days of Free Graphic Design Services</b> our designers create your ads at no cost</p>
+            </li>
+            <li>
+              <p><b>Beacon Series Upgrade</b> 1,600 pixels per module for crystal-clear, high-quality display</p>
+            </li>
+            <li>
+              <p><b>Free Cloud Software</b> no monthly subscription fees</p>
+            </li>
+            <li>
+              <p><b>Fanless Solid-State Design</b> durable with no moving parts</p>
+            </li>
+            <li>
+              <p><b>5-Year Warranty</b> unmatched peace of mind</p>
+            </li>
+          </ul>
+          <p>One unbelievable low price. For a limited time only, while stocks last.</p>
+        </div>
+        <div class="separator" id="dimension_sec_id_sec"></div>
+        <div class="section-wrap section-wrap-center mb-40">
+          <h2>Build Your Own LED Sign — Direct from the Builder, Not a Sales Rep.</h2>  
+        </div>
+        {% comment %} <div class="separator"></div> {% endcomment %}
+        <div class="row"> 
+          <div class="col-md-8 text-center">
+            {% comment %} <div class="selected-thumb sticky">
+              <div class="sign-image-container">
+                <div class="separate-image-item">
+                  <img src="https://cdn.shopify.com/s/files/1/0514/2288/8128/files/Single_Pole_Single_Side_LED_Screen_Side_View_cb597d6c-9c1f-48c3-b25b-0f8005fb4509.png?v=1753456962" alt=""
+                    height="350" width="630">
+                </div>
+              </div>
+            </div> {% endcomment %}
+            <div class="selected-thumb sticky">
+              <div class="sign-image-container">
+                <div class="separate-image-item small-only-sign selected-image">
+                    {% comment %} <div class="sign-actual-dimensions-height">
+                    <label class="conditional-height">Height: </label><label class="part-ft">0.0</label>-ft (<label class="part-inches">0.0 in</label>″)
+                    </div>
+                    <div class="sign-actual-dimensions-width">
+                    Width: <label class="part-ft">0.0</label>-ft (<label class="part-inches">0.0 in</label>″)
+                    </div> {% endcomment %}
+                    <img src="https://cdn.shopify.com/s/files/1/0692/1954/9340/files/LED_Screen_Wide_Screen_16_9.png?v=1757447339" alt=""
+                    height="350" width="630">
+                </div>
+              </div>
+          </div>
+          </div>
+          <div class="col-md-4">
+            {% comment %} <div class="separator"></div> {% endcomment %}
+            <div class="section-heading" id="dimension_sec_id">
+              <h3>Sign Dimensions: Customize Height and Width</h3>
+            </div>
+            <div class="calculator-items dimension-selection">
+              <div class="calculator-item">
+                {% comment %} <h6>Display Height</h6> {% endcomment %}
+                <div class="dimension-label" id="height-label">Height</div>
+                <select name="display_height">
+                  <option value="0" data-label="0">Select Height</option>
+                  <option value="2" data-label="2-ft" selected>2-ft</option>
+                  <option value="3" data-label="3-ft">3-ft</option>
+                  <option value="4" data-label="4-ft">4-ft</option>
+                  <option value="5" data-label="5-ft">5-ft</option>
+                  <option value="6" data-label="6-ft">6-ft</option>
+                  <option value="7" data-label="7-ft">7-ft</option>
+                  <option value="8" data-label="8-ft">8-ft</option>
+                  <option value="9" data-label="9-ft">9-ft</option>
+                  <option value="10" data-label="10-ft">10-ft</option>
+                  <option value="11" data-label="11-ft">11-ft</option>
+                  <option value="12" data-label="12-ft">12-ft</option>
+                  <option value="13" data-label="13-ft">13-ft</option>
+                  <option value="14" data-label="14-ft">14-ft</option>
+                  <option value="15" data-label="15-ft">15-ft</option>
+                  <option value="16" data-label="16-ft">16-ft</option>
+                  <option value="17" data-label="17-ft">17-ft</option>
+                  <option value="18" data-label="18-ft">18-ft</option>
+                  <option value="19" data-label="19-ft">19-ft</option>
+                  <option value="20" data-label="20-ft">20-ft</option>
+                </select>
+              </div>
+              <div class="calculator-item">
+                {% comment %} <h6>Display Width</h6> {% endcomment %}
+                <div class="dimension-label" id="width-label">Width</div>
+                <select name="display_width">
+                  <option value="0" data-label="0">Select Width</option>
+                  <option value="6" data-label="6-ft" selected>6-ft</option>
+                  <option value="7" data-label="7-ft">7-ft</option>
+                  <option value="8" data-label="8-ft">8-ft</option>
+                  <option value="9" data-label="9-ft">9-ft</option>
+                  <option value="10" data-label="10-ft">10-ft</option>
+                  <option value="11" data-label="11-ft">11-ft</option>
+                  <option value="12" data-label="12-ft">12-ft</option>
+                  <option value="13" data-label="13-ft">13-ft</option>
+                  <option value="14" data-label="14-ft">14-ft</option>
+                  <option value="15" data-label="15-ft">15-ft</option>
+                  <option value="16" data-label="16-ft">16-ft</option>
+                  <option value="17" data-label="17-ft">17-ft</option>
+                  <option value="18" data-label="18-ft">18-ft</option>
+                  <option value="19" data-label="19-ft">19-ft</option>
+                  <option value="20" data-label="20-ft">20-ft</option>
+                </select>
+              </div>
+            </div>
+            <div class="separator"></div>
+            <div class="outdoor-wrapper"  style="display: block;">
+              <div class="section-heading" id="visibility_sec_id">
+                <h3>Display Visibility: How Do You Want Your Sign Seen?
+                </h3>
+              </div>
+              <div class="calculator-items">
+                <div class="calculator-item">
+                  <input type="radio" value="Single Sided" name="display_visibility" checked>
+                  <div class="content-wrap">
+                      <img style="margin-bottom: 8px;" src="https://cdn.shopify.com/s/files/1/0692/1954/9340/files/04_V1.png?v=1757447908" alt="Single Sided" height="140" width="140" class="selector-image">
+                    <div class="element-content">
+                      <h5>Single Sided</h5>
+                    </div></div>
+                </div>
+                <div class="calculator-item">
+                  <input type="radio" value="Double Sided" name="display_visibility">
+                  <div class="content-wrap">
+                    <img style="margin-bottom: 8px;" src="https://cdn.shopify.com/s/files/1/0692/1954/9340/files/04_v2.png?v=1757447908" alt="Double Sided" height="140" width="140" class="selector-image">
+                    <div class="element-content">
+                      <h5>Double Sided</h5>
+                    </div></div>
+                  </div>
+              </div>
+            </div>
+            <div class="separator"></div>
+            <div id="quote-container"></div>
+            <div class="separator"></div>
+            <div class="delivery-date">
+              <h2>Available: <span></span></h2>
+            </div>
+            <div class="pricing-container" id="pricing-container">
+              <ul>
+                <li class="selection-cost">
+                  <p>
+                    <label class="customized-selection">3X6 LED Sign - Double Sided:</label>
+                    <label class="customized-savings">SignRack Savings 39.66%</label>
+                  </p>
+                  <p><span class="this-price">Make a selection</span><span class="compareat-price"></span></p>
+                </li>
+                <li class="delivery-fee">
+                  <p>Delivery Fee:</p>
+                  <span> $399</span>
+                </li>
+                <li class="purchase-price">
+                  <label>Purchase Price:</label> 
+                  <span>Make a selection</span>
+                </li>
+                <li class="due-today">
+                  <div>
+                    <label style="text-transform: capitalize;font-size: 20px;font-weight: 600;">Due Today </label>
+                    <p>Non-refundable Deposit</p>
+                  </div>
+                  
+                  <span class="due-today-cost-calc">
+                    $250
+                  </span>
+                </li>
+              </ul>
+              <a data-dimension_selected="true" class="hide-in-pdf product-add-to-cart product-add-to-cart-td btn"
+                value="Add To Cart" data-form-id="#add-to-cart-form" listener="true">
+                <span>Add To Cart</span>
+              </a>
+              <p class="balance">
+                A deposit of $250 is required. The remaining balance of <span>$0.00</span> will be due upon completion of production. Note: The total quoted excludes state and local taxes. Applicable taxes, calculated on the full quoted amount, will be applied at checkout and added to the final balance payment.
+              </p>
+            </div>
+            <div id="pricing-container-placeholder">
+              <a href="#dimension_sec_id_sec">Configure Your Sign to See Pricing</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="separator"></div>
+      <div class="customization-step">
+        {% render 'setup-your-sign' %}
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+  // ----- Image generation -----
+  function classifyAspectRatio(width, height) {
+    const aspectRatio = width / height;
+    let classification = '';
+    let orientation = '';
+
+    // Determine orientation
+    if (width < height) {
+      orientation = 'portrait';
+    } else {
+      orientation = '';
+    }
+
+    // Helper: check if ratio matches a target (with tolerance)
+    function matchesRatio(actual, target) {
+      // For portrait orientation, compare using the inverted ratio
+      const comparable = orientation === 'portrait' ? 1 / actual : actual;
+
+      const ratioMap = {
+        1:   { min: 0.95, max: 1.05 },  // 1:1
+        1.33:{ min: 1.30, max: 1.36 },  // 4:3
+        1.5: { min: 1.45, max: 1.55 },  // 3:2
+        1.78:{ min: 1.75, max: 1.81 },  // 16:9
+        2:   { min: 1.95, max: 2.05 },  // 2:1
+        2.5: { min: 2.45, max: 2.55 }   // 5:2
+      };
+
+      const bounds = ratioMap[target];
+      return !!bounds && comparable >= bounds.min && comparable <= bounds.max;
+    }
+
+    // Classify based on standard ranges
+    if (matchesRatio(aspectRatio, 1)) {
+      classification = 'square';
+    } else if (matchesRatio(aspectRatio, 1.33)) {
+      classification = 'standard';
+    } else if (matchesRatio(aspectRatio, 1.5)) {
+      classification = 'classic';
+    } else if (matchesRatio(aspectRatio, 1.78)) {
+      classification = 'widescreen';
+    } else if (matchesRatio(aspectRatio, 2.5)) {
+      classification = 'ultrawide';
+    } else if (matchesRatio(aspectRatio, 2)) {
+      classification = 'banner';
+    } else {
+      // Find closest standard ratio
+      const ratios = [
+        { name: 'standard', value: 1.33 },
+        { name: 'classic',  value: 1.5  },
+        { name: 'widescreen', value: 1.78 },
+        { name: 'banner',   value: 2    },
+        { name: 'ultrawide', value: 2.5 }
+      ];
+
+      const testRatio = (orientation === 'portrait') ? 1 / aspectRatio : aspectRatio;
+      const closest = ratios.reduce((prev, curr) =>
+        Math.abs(curr.value - testRatio) < Math.abs(prev.value - testRatio) ? curr : prev
+      );
+      classification = closest.name;
+    }
+
+    return { classification, orientation };
+  }
+
+  function buildImageKey(base, orientation = null) {
+    return orientation ? `${base}_${orientation}` : base;
+  }
+
+  function byosImageUrls() {
+    return {
+      // Aspect Ratio
+      "ultrawide": "https://cdn.shopify.com/s/files/1/0692/1954/9340/files/LED_Screen_UltraWide_5_2.png?v=1757447339",
+      "banner": "https://cdn.shopify.com/s/files/1/0692/1954/9340/files/LED_Screen_Banner_2_1.png?v=1757447339",
+      "widescreen": "https://cdn.shopify.com/s/files/1/0692/1954/9340/files/LED_Screen_Wide_Screen_16_9.png?v=1757447339",
+      "square": "https://cdn.shopify.com/s/files/1/0692/1954/9340/files/LED_Screen_Square_1_1.png?v=1757447340",
+      "standard": "https://cdn.shopify.com/s/files/1/0692/1954/9340/files/LED_Screen_Standard_4.3.png?v=1757447340",
+      "classic": "https://cdn.shopify.com/s/files/1/0692/1954/9340/files/LED_Screen_Classic_3_2.png?v=1757447340",
+
+      // Portrait variants
+      "banner_portrait": "https://cdn.shopify.com/s/files/1/0692/1954/9340/files/Portrait_LED_Screen_Banner_1_2.png?v=1757447340",
+      "standard_portrait": "https://cdn.shopify.com/s/files/1/0692/1954/9340/files/Portrait_LED_Screen_Standard_3_4.png?v=1757447340",
+      "classic_portrait": "https://cdn.shopify.com/s/files/1/0692/1954/9340/files/Portrait_LED_Screen_Classic_2_3.png?v=1757447339",
+      "widescreen_portrait": "https://cdn.shopify.com/s/files/1/0692/1954/9340/files/Portrait_LED_Screen_Wide_Screen_9_16.png?v=1757447340",
+      "ultrawide_portrait": "https://cdn.shopify.com/s/files/1/0692/1954/9340/files/Portrait_LED_Screen_UltraWide_2_5.png?v=1757447339",
+    };
+  }
+
+  function updateRatioImage(displayHeight, displayWidth) {
+    const height = parseFloat(displayHeight);
+    const width  = parseFloat(displayWidth);
+
+    if (!Number.isFinite(width) || !Number.isFinite(height) || width === 0 || height === 0) return;
+
+    const result = classifyAspectRatio(width, height);
+    const dimensionsClass = `${result.classification} ${result.orientation}`.trim();
+
+    // Keep only these base classes; re-add the dynamic ratio classes
+    const BASE_KEEP = new Set([
+      'sticky', 'for-desktop', 'fixed-on-mobile',
+      'outdoor-selected', 'indoor-selected',
+      'visibility-selected', 'turnkey-selected',
+      'ratio-selected', 'for-summery', 'selected-thumb'
+    ]);
+
+    document.querySelectorAll('.selected-thumb').forEach(el => {
+      const baseClasses = el.className
+        .split(/\s+/)
+        .filter(cls => BASE_KEEP.has(cls))
+        .join(' ');
+      el.className = `${baseClasses} ${dimensionsClass}`.trim();
+    });
+
+    const urls = byosImageUrls();
+    const key  = buildImageKey(result.classification, result.orientation);
+    const img  = document.querySelector('.small-only-sign img');
+    if (img && urls[key]) {
+      img.setAttribute('src', urls[key]);
+    }
+  }
+
+  function updateSelectedImage() {
+    const hSel = document.querySelector('select[name="display_height"]');
+    const wSel = document.querySelector('select[name="display_width"]');
+    if (!hSel || !wSel) return;
+    const height = parseInt(hSel.value, 10);
+    const width  = parseInt(wSel.value, 10);
+    updateRatioImage(height, width);
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    
+    // Initial update (in case defaults already selected)
+    updateSelectedImage();
+
+    // Inputs
+    document.querySelectorAll('input').forEach(el => {
+      ['click', 'input', 'change'].forEach(evt =>
+        el.addEventListener(evt, updateSelectedImage, { passive: true })
+      );
+    });
+
+    // Selects
+    document.querySelectorAll('select').forEach(el => {
+      el.addEventListener('change', updateSelectedImage, { passive: true });
+    });
+    // Helper shortcuts
+    const qs  = (sel, ctx = document) => ctx.querySelector(sel);
+    const qsa = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+    // #formsubmit -> change button text on click
+    const formSubmitBtn = qs('#formsubmit');
+    if (formSubmitBtn) {
+      formSubmitBtn.addEventListener('click', function () {
+        this.value = 'Processing your Quote';
+      });
+    }
+
+    function getSelectedRadioValue(name) {
+      const el = qs(`input[name="${name}"]:checked`);
+      return el ? el.value : '';
+    }
+
+    function raw_led_calculation_formula(height, width, visibility_val = 1, resolution = 350) {
+      let total_cost = 0;
+      if (!isNaN(width) && !isNaN(height)) {
+        total_cost = parseFloat(height * width * resolution * visibility_val);
+      }
+      return total_cost;
+    }
+    function led_calculation_formula_independent() {
+      const height = parseInt(qs('select[name="display_height"]')?.value ?? '', 10);
+      const width  = parseInt(qs('select[name="display_width"]')?.value ?? '', 10);
+      let visibility_val = 1;
+      const visibility = getSelectedRadioValue('display_visibility');
+      if (visibility === 'Double Sided') visibility_val = 2;
+
+      const total_cost = raw_led_calculation_formula(height, width, visibility_val, 350);
+      return total_cost;
+    }
+
+    function led_calculation_formula() {
+      const height = parseInt(qs('select[name="display_height"]')?.value ?? '', 10);
+      const width  = parseInt(qs('select[name="display_width"]')?.value ?? '', 10);
+      let visibility_val = 1;
+      const visibility = getSelectedRadioValue('display_visibility');
+      if (visibility === 'Double Sided') visibility_val = 2;
+
+
+      const total_cost = raw_led_calculation_formula(height, width, visibility_val, 350);
+      const total_cost_compare_at = raw_led_calculation_formula(height, width, visibility_val, 580);
+
+
+      const totalProjectCostSpan = qs('.total-project-cost span');
+      if (totalProjectCostSpan) totalProjectCostSpan.textContent = total_cost.toFixed(2);
+
+      const firstPriceEl = qs('.selection-cost');
+      const prchasePriceEl = qs('.purchase-price span');
+      const balanceEl = qs('.balance span');
+
+      if (firstPriceEl) {
+        firstPriceEl.innerHTML =
+          `<p><label class="customized-selection">${height}X${width} ${visibility} LED Sign</label><label class="customized-savings">SignRack Savings 39.66%</label></p>
+          <p><span class="this-price">$${total_cost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} </span><span class="compareat-price">$${total_cost_compare_at.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span></p>
+          `;
+      }
+      const purchasePrice = total_cost + 399;
+      const balance = purchasePrice - 250;
+      if (prchasePriceEl) {
+        prchasePriceEl.innerHTML = `$${purchasePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      }
+      if (balanceEl) {
+        balanceEl.innerHTML = `$${balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      }
+    }
+
+    function updateSummery() {
+      // Remove checked class from all items
+      qsa('.calculator-item').forEach(el => el.classList.remove('item-checked'));
+
+      // Add checked class to selected radios (skipping .disabled parents)
+      qsa('input[type="radio"]:checked').forEach(input => {
+        const parent = input.closest('.calculator-item:not(.disabled)');
+        if (parent) parent.classList.add('item-checked');
+      });
+
+      const price = parseFloat(led_calculation_formula_independent());
+      const height = parseInt(qs('select[name="display_height"]')?.value ?? '', 10);
+      const width  = parseInt(qs('select[name="display_width"]')?.value ?? '', 10);
+      const productTitle = `Led Sign City Series ${height}X${width} outdoor custom led sign`;
+      const productTitleEl = qs('.product-title');
+      if (productTitleEl) productTitleEl.innerHTML = productTitle;
+
+      var visibility = getSelectedRadioValue('display_visibility');
+
+      // Warranty option
+      const warrantyOption = '5 Years';
+
+      const quoteContainer   = document.getElementById('quote-container');
+
+      let resolutionValue = 40;
+      let pixelPitch = 'P8 - 7500 NITS';
+      let displayModel = 'Beacon';
+      let resolutionName = 'p8';
+
+      let visibilityValue = '';
+      if (visibility === 'Double Sided') visibilityValue = 'double';
+
+      // Prevent reference error (source code referenced contentPerSide but didn't define it)
+      const contentPerSide = '';
+
+      let pixelHeight = 0;
+      let pixelWidth  = 0;
+
+      if (!isNaN(width) && !isNaN(height)) {
+        pixelHeight = Math.round(height * resolutionValue);
+        pixelWidth  = Math.round(width  * resolutionValue);
+
+        const power110 = (height * width * 95) / 110;
+        const power220 = (height * width * 95) / 220;
+        const weight   = Math.round(height * width * 10);
+        const pixelDensity = Math.round(pixelHeight * pixelWidth);
+
+        const resolution = pixelWidth + ' x ' + pixelHeight + ' Pixels';
+        const powerRequirements = `${power110.toFixed(1)} AMPS @ 110V / ${power220.toFixed(1)} AMPS @ 220V`;
+        const communication = 'WiFi, 4G (optional)';
+        const warranty = warrantyOption;
+ 
+        // Inches & feet display (keeping original math)
+        const widthInches  = Math.round(width * 12);
+        const heightInches = Math.round(height * 12);
+
+        const heightFeet = Math.floor(height);
+        const heightInchesRemainder = Math.round((height - heightFeet) * 12);
+        const widthFeet = Math.floor(width);
+        const widthInchesRemainder = Math.round((width - widthFeet) * 12);
+
+        let widthFeetExact  = (width * 12.6) / 12;
+        let heightFeetExact = (height * 12.6) / 12;
+        const dimensions = `${widthFeetExact.toFixed(1)}-ft x ${heightFeetExact.toFixed(1)}-ft`;
+
+        const hasQuoteInfo = Boolean(dimensions && displayModel);
+        if(visibility == ''){
+          visibility = 'Make a selection'
+        }
+        if (hasQuoteInfo && quoteContainer) {
+          const currentDate = new Date().toLocaleDateString('en-US', {
+            year: 'numeric', month: 'long', day: 'numeric'
+          });
+
+          const html = `
+            <div class="section-heading page-break margin-big"><h3>Specifications</h3></div>
+            <section class="specifications-section">
+              <div class="table-wrap">
+                <div class="specifications-table">
+                  <ul>
+                    <li>
+                      <label>Dimensions</label>
+                      <span colspan="2">${dimensions}</span>
+                    </li>
+                    <li>
+                      <label>Visibility</label>
+                      <span colspan="2">${visibility}</span>
+                    </li>
+                    <li>
+                      <label>Display Model</label>
+                      <span>${displayModel}</span>
+                    </li>
+                    <li>
+                      <label>Pixel Pitch</label>
+                      <span>${pixelPitch}</span>
+                    </li>
+                    <li>
+                      <label>Resolution</label>
+                      <span>${resolution}</span>
+                    </li>
+                    <li>
+                      <label>Pixel Density</label>
+                      <span>${pixelDensity} Pixels / Side</span>
+                    </li>
+                    <li>
+                      <label>Brightness</label>
+                      <span>${pixelPitch.split(' - ')[1]}</span>
+                    </li>
+                    <li>
+                      <label>Power</label>
+                      <span colspan="2">${powerRequirements}</span>
+                    </li>
+                    <li>
+                      <label>Weight</label>
+                      <span colspan="2">${weight} lbs / side</span>
+                    </li>
+                    <li>
+                      <label>Communication</label>
+                      <span colspan="2">${communication}</span>
+                    </li>
+                    <li class="no-border">
+                      <label>Warranty</label>
+                      <span colspan="2">${warranty}</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+          `;
+
+          quoteContainer.innerHTML = html;
+          // (htmlPricing ready to inject if you want to use pricingContainer)
+        }
+      }
+    }
+    // Function to set delivery date (two months from current month)
+    function setDeliveryDate() {
+      const deliverySpan = qs('.delivery-date span');
+      if (deliverySpan) {
+        const currentDate = new Date();
+        const deliveryDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 2, 1);
+        
+        const monthNames = [
+          'January', 'February', 'March', 'April', 'May', 'June',
+          'July', 'August', 'September', 'October', 'November', 'December'
+        ];
+        
+        const deliveryMonth = monthNames[deliveryDate.getMonth()];
+        const deliveryYear = deliveryDate.getFullYear();
+        
+        deliverySpan.textContent = `${deliveryMonth} ${deliveryYear}`;
+      }
+    }
+    setDeliveryDate();
+    // Handle clicks on calculator items (set radio checked and recalc)
+    document.addEventListener('click', function (e) {
+      const item = e.target.closest('.calculator-items .calculator-item:not(.disabled)');
+      if (!item) return;
+
+      // Uncheck all radios in the same .calculator-items block
+      const parent = item.closest('.calculator-items');
+      if (parent) {
+        qsa('input[type="radio"]', parent).forEach(r => { r.checked = false; });
+      }
+
+      const radio = qs('input[type="radio"]', item);
+      if (radio) {
+        radio.checked = true;
+        // Trigger change programmatically
+        radio.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+
+      // led_calculation_formula();
+    });
+
+    // Mirror: clicking a .calculator-item toggles its internal radio
+    qsa('.calculator-item:not(.disabled)').forEach(el => {
+      el.addEventListener('click', function () {
+        const radio = qs('input[type="radio"]', el);
+        if (radio) {
+          radio.checked = true;
+          radio.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+    });
+
+    function checkPricingContainerVisibility() {
+      const height = parseInt(qs('select[name="display_height"]')?.value ?? '', 10);
+      const width = parseInt(qs('select[name="display_width"]')?.value ?? '', 10);
+      const visibility = getSelectedRadioValue('display_visibility');
+
+      const pricingContainer = qs('#pricing-container');
+      const pricingContainerPlaceholder = qs('#pricing-container-placeholder');
+      const selectionCost = qs('.selection-cost');
+      const balanceEl = qs('.balance');
+      const purchasePriceEl = qs('.purchase-price span');
+      pricingContainerPlaceholder.style.display = 'none';
+  
+      if (pricingContainer) {
+        if (!isNaN(height) && height > 0 && !isNaN(width) && width > 0 && visibility) {
+          selectionCost.style.display = 'flex';
+          balanceEl.style.display = 'block';
+          // purchasePriceEl.innerHTML = '$' + purchasePrice;
+          // pricingContainer.style.display = 'block';
+          // if (pricingContainerPlaceholder) { 
+          //   pricingContainerPlaceholder.style.display = 'none';
+          // }
+          led_calculation_formula();
+        } else {
+          selectionCost.style.display = 'none';
+          balanceEl.style.display = 'none';
+          purchasePriceEl.innerHTML = 'Make a Selection';
+          // pricingContainer.style.display = 'none';
+          // if (pricingContainerPlaceholder) { 
+          //   pricingContainerPlaceholder.style.display = 'block';
+          // }
+        }
+      }
+
+    }
+    
+    // Bind summary/calculation updates to input/select changes
+    qsa('input').forEach(el => {
+      el.addEventListener('click', updateSummery);
+      el.addEventListener('input', updateSummery);
+      el.addEventListener('change', updateSummery);
+      el.addEventListener('change', checkPricingContainerVisibility);
+      // el.addEventListener('input', led_calculation_formula);
+      // el.addEventListener('change', led_calculation_formula);
+    });
+
+    qsa('select').forEach(el => {
+      el.addEventListener('change', updateSummery);
+      // el.addEventListener('change', led_calculation_formula);
+      el.addEventListener('change', checkPricingContainerVisibility);
+    });
+    checkPricingContainerVisibility();
+    // Accordion titles
+    qsa('.accordion-title').forEach(title => {
+      const content = title.nextElementSibling && title.nextElementSibling.classList.contains('accordion-content')
+        ? title.nextElementSibling
+        : null;
+
+      title.addEventListener('click', function () {
+        title.classList.toggle('expanded');
+
+        if (!content) return;
+
+        // Hide all other accordion contents if opening
+        if (content.style.display === 'block') {
+          content.style.display = 'none';
+        } else {
+          qsa('.product-shop .accordion-content').forEach(c => c.style.display = 'none');
+          content.style.display = 'block';
+        }
+      });
+    });
+
+    // Bonus accordion
+    qsa('.bonus-accordion-title').forEach(title => {
+      title.addEventListener('click', function () {
+        title.classList.toggle('expanded');
+        qsa('.bonus-accordion-content').forEach(c => {
+          c.style.display = (c.style.display === 'block') ? 'none' : 'block';
+        });
+      });
+    });
+
+    // Add-to-cart (delegated)
+    document.addEventListener('click', async function (e) {
+      const btn = e.target.closest('.product-add-to-cart');
+      if (!btn) return;
+
+      e.preventDefault();
+      if (btn.hasAttribute('disabled')) return;
+
+      btn.setAttribute('disabled', 'true');
+      btn.innerHTML = '<span>Adding to cart</span> <div class="spinner"></div>';
+
+      const productId = '8465082908828';
+      const projectPrice = qs('.total-project-cost-calc.first-price span')?.textContent ?? '';
+      const customPrice  = 250;
+      const height = parseInt(qs('select[name="display_height"]')?.value ?? '', 10);
+      const width  = parseInt(qs('select[name="display_width"]')?.value ?? '', 10);
+      const visibility = getSelectedRadioValue('display_visibility');
+
+      const display_weight = (visibility === 'Double Sided') ? (height * width * 10 * 2) : (height * width * 10);
+
+      const resolutionText = 'Beacon';
+      const resolutionValue = 40;
+      const pixelPitchText = 'P8 - 7500 NITS';
+
+      const display_height = height;
+      const display_width = width;
+      const pixelHeight = display_height * resolutionValue;
+      const pixelWidth  = display_width  * resolutionValue;
+      const widthInches  = display_width  * 12.6;
+      const heightInches = display_height * 12.6;
+      const widthFeet  = (display_width  * 12.6) / 12;
+      const heightFeet = (display_height * 12.6) / 12;
+      const power110 = (display_height * display_width * 95) / 110;
+      const power220 = (display_height * display_width * 95) / 220;
+      const weight   = (display_height * display_width * 10);
+      const pixelDensity = pixelHeight * pixelWidth;
+
+      const priceSpan = qs('.total-project-cost-calc.first-price span');
+      const priceNum  = priceSpan ? parseFloat(priceSpan.textContent) : 0;
+
+      const customOptions = {
+        'Dimensions in Feet': `${heightFeet.toFixed(1)} feet X ${widthFeet.toFixed(1)} feet`,
+        'Dimensions in Inches': `${heightInches.toFixed(1)} inches X ${widthInches.toFixed(1)} inches`,
+        'Display Model': resolutionText,
+        'Pixel Pitch': pixelPitchText,
+        'Visibility': visibility,
+        'Resolution': `${pixelHeight} Pixels tall X ${pixelWidth} Pixels Wide`,
+        'Pixel Density': `${pixelDensity} Pixels / Side`,
+        'Power Requirements': `${power110.toFixed(1)} AMPS@110V or ${power220.toFixed(1)} AMPS@220V / Side`,
+        'Weight': `${weight} pounds / side`,
+        'Communication': 'WIFI, 4G (optional)',
+        'Warranty': '5 Year limited warranty',
+        'Lead Time': '6-8 weeks (Express Production Available)',
+        'Price - Final Total': `$${priceNum.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+      };
+  
+      try {
+        // Create the variant
+        const createRes = await fetch('https://signrack.algowrap.com/create-variant', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            product_id: 8465082908828,
+            custom_price: customPrice,
+            customer_id: '{{ customer.id }}',
+            display_weight: display_weight,
+          }),
+        });
+
+        const createData = await createRes.json();
+        if (!createRes.ok || !createData || !createData.variant_id) {
+          console.error('Error creating variant:', createData?.error || 'Unknown error');
+          btn.innerHTML = 'Error creating product. Try again';
+          setTimeout(() => {
+            btn.removeAttribute('disabled');
+            btn.innerHTML = 'Add To Cart';
+          }, 3000);
+          return;
+        }
+
+        const variantId = createData.variant_id;
+
+        // Add to cart
+        const addRes = await fetch('/cart/add.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: variantId,
+            quantity: 1,
+            properties: customOptions
+          }),
+        });
+
+        if (!addRes.ok) {
+          const err = await addRes.text();
+          console.error('Error adding to cart:', err);
+          btn.innerHTML = 'Error adding to cart. Try again';
+          setTimeout(() => {
+            btn.removeAttribute('disabled');
+            btn.innerHTML = 'Add To Cart';
+          }, 3000);
+          return;
+        }
+
+        // Redirect to cart on success
+        window.location.href = '/cart';
+      } catch (error) {
+        console.error('Server error:', error);
+        btn.innerHTML = 'Server error. Try again';
+        setTimeout(() => {
+          btn.removeAttribute('disabled');
+          btn.innerHTML = 'Add To Cart';
+        }, 3000);
+      }
+    });
+
+    // Initial compute (optional)
+    // led_calculation_formula();
+    updateSummery();
+
+
+    function updateDimensionLabels() {
+      const heightSelect = qs('select[name="display_height"]');
+      const widthSelect = qs('select[name="display_width"]');
+      const heightLabel = qs('#height-label');
+      const widthLabel = qs('#width-label');
+      
+      if (heightSelect && heightLabel) {
+        if (heightSelect.value && heightSelect.value !== '0') {
+          heightLabel.style.display = 'block';
+          heightSelect.style.padding = '12px 8px 4px 24px';
+        } else {
+          heightLabel.style.display = 'none';
+          heightSelect.style.padding = '8px';
+        }
+      }
+      
+      if (widthSelect && widthLabel) {
+        if (widthSelect.value && widthSelect.value !== '0') {
+          widthLabel.style.display = 'block';
+          widthSelect.style.padding = '12px 8px 4px 24px';
+        } else {
+          widthLabel.style.display = 'none';
+          widthSelect.style.padding = '8px';
+        }
+      }
+    }
+    
+    // Add event listeners for dimension changes
+    const heightSelect = qs('select[name="display_height"]');
+    const widthSelect = qs('select[name="display_width"]');
+    
+    if (heightSelect) {
+      heightSelect.addEventListener('change', updateDimensionLabels);
+    }
+    
+    if (widthSelect) {
+      widthSelect.addEventListener('change', updateDimensionLabels);
+    }
+    
+    // Initial check
+    updateDimensionLabels();
+
+  });
+
+</script>
+
+
+{% schema %}
+{
+  "name": "Home product",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" }
+  ],
+  "templates": ["index"]
+} 
+{% endschema %}

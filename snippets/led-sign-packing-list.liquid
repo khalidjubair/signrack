@@ -1,0 +1,271 @@
+<section class="led-sign-packing-list">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Description</th>
+          <th>Single Sided</th>
+          <th>Double Sided</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>LED Sign Sections</td>
+          <td>Numbered sections with an included diagram for proper assembly</td>
+          <td id="led-sections-single">-</td>
+          <td id="led-sections-double">-</td>
+        </tr>
+        <tr>
+          <td>Power Cables</td>
+          <td>Used to deliver power from the Breaker box to each section</td>
+          <td id="power-cables-single">-</td>
+          <td id="power-cables-double">-</td>
+        </tr>
+        <tr>
+          <td>Power Cables - Jumpers</td>
+          <td>Used to deliver power from one section to another section</td>
+          <td id="power-jumpers-single">-</td>
+          <td id="power-jumpers-double">-</td>
+        </tr>
+        <tr>
+          <td>Signal Cables</td>
+          <td>Ensure data is sent between sign sections or controller</td>
+          <td id="signal-cables-single">-</td>
+          <td id="signal-cables-double">-</td>
+        </tr>
+        <tr>
+          <td>Brightness Sensor</td>
+          <td>Automatically adjusts display brightness based on ambient light</td>
+          <td id="brightness-sensor-single">-</td>
+          <td id="brightness-sensor-double">-</td>
+        </tr>
+        <tr>
+          <td>Antenna</td>
+          <td>For wireless communication (if applicable)</td>
+          <td id="antenna-single">-</td>
+          <td id="antenna-double">-</td>
+        </tr>
+        <tr>
+          <td>Ethernet Cables</td>
+          <td>For wired connections (especially during setup or troubleshooting)</td>
+          <td id="ethernet-cables-single">-</td>
+          <td id="ethernet-cables-double">-</td>
+        </tr>
+        <tr>
+          <td>PoE Adapter</td>
+          <td>Powers devices like the control box via Ethernet (if included in your setup)</td>
+          <td id="poe-adapter-single">-</td>
+          <td id="poe-adapter-double">-</td>
+        </tr>
+        <tr>
+          <td>X Brackets</td>
+          <td>For securing sections together during mounting</td>
+          <td id="x-brackets-single">-</td>
+          <td id="x-brackets-double">-</td>
+        </tr>
+        <tr>
+          <td>L Brackets</td>
+          <td>For wall or pole mounting depending on configuration</td>
+          <td id="l-brackets-single">-</td>
+          <td id="l-brackets-double">-</td>
+        </tr>
+        <tr>
+          <td>M8 Bolts</td>
+          <td>Used for securing brackets or support structure</td>
+          <td id="m8-bolts-single">-</td>
+          <td id="m8-bolts-double">-</td>
+        </tr>
+        <tr>
+          <td>M10 Bolts</td>
+          <td>Heavy-duty bolts for mounting the LED sign structure</td>
+          <td id="m10-bolts-single">-</td>
+          <td id="m10-bolts-double">-</td>
+        </tr>
+        <tr>
+          <td>Replacement Modules</td>
+          <td>Replacement LED Modules</td>
+          <td id="replacement-modules-single">-</td>
+          <td id="replacement-modules-double">-</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<script>
+
+  document.addEventListener('DOMContentLoaded', function () {
+    
+    const qs  = (sel, ctx = document) => ctx.querySelector(sel);
+    const qsa = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+    // Entry variables (provided)
+    const packing_display_height = parseInt(qs('select[name="display_height"]')?.value ?? '', 10);
+    const packing_display_width = parseInt(qs('select[name="display_width"]')?.value ?? '', 10);
+
+    // Calculate sections
+    const sections_tall = Math.ceil(packing_display_height / 4.0);
+    const sections_wide = Math.ceil(packing_display_width / 4.0);
+    const total_sections = sections_tall * sections_wide;
+
+    // Controller flags
+    const controller_flag = sections_tall > 1 ? 'Y' : 'N';
+    const multiple_controller_flag = 'N';
+    const no_of_controllers = (sections_tall >= 2 || multiple_controller_flag === 'Y') ? 2 : 1;
+
+    // LED Sign Sections
+    const led_sign_sections_single_side = total_sections;
+    const led_sign_sections_double_side = led_sign_sections_single_side * 2;
+
+    // Power Cables
+    const power_cables_base = Math.ceil((packing_display_height * packing_display_width) / 24.0);
+    const power_cables_single_side = power_cables_base;
+    const power_cables_double_side = power_cables_single_side * 2;
+
+    // Power Cables - Jumpers
+    let power_jumpers_single_side = total_sections - power_cables_base;
+    if (power_jumpers_single_side < 0) {
+      power_jumpers_single_side = 0;
+    }
+    const power_jumpers_double_side = power_jumpers_single_side * 2;
+
+    // Signal Cables
+    const signal_cables_single_side = led_sign_sections_single_side - 1;
+    const signal_cables_double_side = led_sign_sections_double_side - 1;
+
+    // Brightness Sensor & Antenna
+    const brightness_sensor_single_side = 1;
+    const brightness_sensor_double_side = no_of_controllers;
+    const antenna_single_side = brightness_sensor_single_side;
+    const antenna_double_side = brightness_sensor_double_side;
+
+    // Ethernet Cables & PoE Adapter
+    const ethernet_cables_single_side = 2;
+    const ethernet_cables_double_side = 2;
+    const poe_adapter_single_side = 1;
+    const poe_adapter_double_side = 1;
+
+    // X Brackets
+    let x_brackets_wide = 0;
+    if (sections_wide >= 2) {
+      const wide_offset = sections_wide - 1;
+      x_brackets_wide = (packing_display_height - 1) * wide_offset;
+    }
+
+    let x_brackets_tall = 0;
+    if (sections_tall >= 2) {
+      const tall_offset = sections_tall - 1;
+      x_brackets_tall = (packing_display_width - 1) * tall_offset;
+    }
+
+    const x_brackets_correction = sections_tall > 1 ? sections_wide - 1 : 0;
+    const x_brackets_single_side = x_brackets_wide + x_brackets_tall - x_brackets_correction;
+    const x_brackets_double_side = x_brackets_single_side * 2;
+
+    // L Brackets
+    const height_twice = packing_display_height * 2;
+    const width_twice = packing_display_width * 2;
+    const perimeter_sum = height_twice + width_twice;
+
+    const l_brackets_half = Math.ceil(perimeter_sum / 2.0);
+    const l_brackets_mod = l_brackets_half % 2;
+
+    const l_brackets_single_side = l_brackets_mod === 1 ? l_brackets_half + 1 : l_brackets_half;
+    const l_brackets_double_side = l_brackets_single_side * 2;
+
+    // M8 Bolts
+    let m8_wide = 0;
+    if (sections_wide >= 2) {
+      const wide_offset = sections_wide - 1;
+      m8_wide = packing_display_height * 2 * wide_offset;
+    }
+
+    let m8_tall = 0;
+    if (sections_tall >= 2) {
+      const tall_offset = sections_tall - 1;
+      m8_tall = packing_display_width * 2 * tall_offset;
+    }
+
+    const m8_bolts_single_side = m8_wide + m8_tall;
+    const m8_bolts_double_side = m8_bolts_single_side * 2;
+
+    // M10 Bolts
+    const l_brackets_doubled = l_brackets_single_side * 2;
+    const x_brackets_quad = x_brackets_single_side * 4;
+    const m10_bolts_single_side = l_brackets_doubled + x_brackets_quad;
+    const m10_bolts_double_side = m10_bolts_single_side * 2;
+
+    // Replacement Modules
+    const module_replacement_single_side = Math.ceil((packing_display_height * packing_display_width) / 16.0);
+    const module_replacement_double_side = module_replacement_single_side; // Note: not multiplied by 2 as per original
+
+    // Function to update the HTML table with calculated values
+    function updatePackingList() {
+      // Check if values are valid numbers
+      if (isNaN(packing_display_height) || isNaN(packing_display_width)) {
+        console.warn('Invalid display dimensions provided');
+        return;
+      }
+
+      // Update LED Sign Sections
+      document.getElementById('led-sections-single').textContent = led_sign_sections_single_side;
+      document.getElementById('led-sections-double').textContent = led_sign_sections_double_side;
+
+      // Update Power Cables
+      document.getElementById('power-cables-single').textContent = power_cables_single_side;
+      document.getElementById('power-cables-double').textContent = power_cables_double_side;
+
+      // Update Power Jumpers
+      document.getElementById('power-jumpers-single').textContent = power_jumpers_single_side;
+      document.getElementById('power-jumpers-double').textContent = power_jumpers_double_side;
+
+      // Update Signal Cables
+      document.getElementById('signal-cables-single').textContent = signal_cables_single_side;
+      document.getElementById('signal-cables-double').textContent = signal_cables_double_side;
+
+      // Update Brightness Sensor
+      document.getElementById('brightness-sensor-single').textContent = brightness_sensor_single_side;
+      document.getElementById('brightness-sensor-double').textContent = brightness_sensor_double_side;
+
+      // Update Antenna
+      document.getElementById('antenna-single').textContent = antenna_single_side;
+      document.getElementById('antenna-double').textContent = antenna_double_side;
+
+      // Update Ethernet Cables
+      document.getElementById('ethernet-cables-single').textContent = ethernet_cables_single_side;
+      document.getElementById('ethernet-cables-double').textContent = ethernet_cables_double_side;
+
+      // Update PoE Adapter
+      document.getElementById('poe-adapter-single').textContent = poe_adapter_single_side;
+      document.getElementById('poe-adapter-double').textContent = poe_adapter_double_side;
+
+      // Update X Brackets
+      document.getElementById('x-brackets-single').textContent = x_brackets_single_side;
+      document.getElementById('x-brackets-double').textContent = x_brackets_double_side;
+
+      // Update L Brackets
+      document.getElementById('l-brackets-single').textContent = l_brackets_single_side;
+      document.getElementById('l-brackets-double').textContent = l_brackets_double_side;
+
+      // Update M8 Bolts
+      document.getElementById('m8-bolts-single').textContent = m8_bolts_single_side;
+      document.getElementById('m8-bolts-double').textContent = m8_bolts_double_side;
+
+      // Update M10 Bolts
+      document.getElementById('m10-bolts-single').textContent = m10_bolts_single_side;
+      document.getElementById('m10-bolts-double').textContent = m10_bolts_double_side;
+
+      // Update Replacement Modules
+      document.getElementById('replacement-modules-single').textContent = module_replacement_single_side;
+      document.getElementById('replacement-modules-double').textContent = module_replacement_double_side;
+    }
+
+    // Call the function to update the table
+    updatePackingList();
+    qsa('input').forEach(el => {
+      el.addEventListener('click', updatePackingList);
+      el.addEventListener('input', updatePackingList);
+      el.addEventListener('change', updatePackingList);
+    });
+  });
+</script>
